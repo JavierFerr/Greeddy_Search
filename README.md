@@ -80,6 +80,9 @@ o
 Al ejecutar el programa, la consola muestra un resumen de la cobertura global y
 las estadísticas de las búsquedas locales: mejor, peor y resultado medio.
 
+La búsqueda local admite una semilla opcional. Con `greedy_search_local(stations, needed_states, seed=42)`
+los resultados aleatorios son reproducibles; sin semilla, el comportamiento sigue siendo aleatorio.
+
 ### Testing
 
 `uv run pytest`
