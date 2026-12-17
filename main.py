@@ -29,7 +29,7 @@ def main():
     )
     print(f"Peor resultado: {max(num_uncovered_states)} estados sin cubrir")
 
-    plot.plot_greedy_search_local(num_uncovered_stats)
+    plot.plot_greedy_search_local(num_uncovered_states)
 
 
 if __name__ == "__main__":
