@@ -1,6 +1,7 @@
 import pytest
 from src.greedy_search import find_best_station
 from src.greedy_search import greedy_search_global
+from src.greedy_search import greedy_search_local
 
 
 @pytest.mark.find_best_station
@@ -72,3 +73,19 @@ def test_greedy_search_global():
     assert all(gradient > 0 for gradient in gradients)
 
     assert gradients == sorted(gradients, reverse=True)
+
+
+def test_greedy_search_local_is_reproducible_with_seed():
+    stations = {
+        "kone": set(["id", "nv", "ut"]),
+        "ktwo": set(["wa", "id", "mt"]),
+        "kthree": set(["or", "nv", "ca"]),
+        "kfour": set(["nv", "ut"]),
+        "kfive": set(["ca", "az"]),
+    }
+    needed_states = set(["id", "nv", "ut", "mt", "wa", "or", "ca", "az"])
+
+    first_result = greedy_search_local(stations, needed_states, seed=42)
+    second_result = greedy_search_local(stations, needed_states, seed=42)
+
+    assert first_result == second_result

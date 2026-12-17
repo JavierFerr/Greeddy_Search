@@ -61,15 +61,18 @@ def greedy_search_global(stations, needed_states):
     return (stations_needed, num_states_covered, gradients, covered_states)
 
 
-def greedy_search_local(stations, needed_states):
+def greedy_search_local(stations, needed_states, seed=None):
     NUM_SEARCHES = 40
     MAX_NUM_STATIONS = 10
     num_uncovered_states = []
+    random_generator = random.Random(seed)
     # stations_needed = []
     for _ in range(NUM_SEARCHES):
         covered_states = set()
         stations_names = list(stations.keys())
-        random_stations = random.sample(stations_names, k=MAX_NUM_STATIONS)
+        random_stations = random_generator.sample(
+            stations_names, k=min(MAX_NUM_STATIONS, len(stations_names))
+        )
         for station in random_stations:
             covered_states |= (stations[station])
             # stations_needed.append(station)
