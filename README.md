@@ -77,6 +77,9 @@ o
 
 `python3 main.py`
 
+Al ejecutar el programa, la consola muestra un resumen de la cobertura global y
+las estadísticas de las búsquedas locales: mejor, peor y resultado medio.
+
 ### Testing
 
 `uv run pytest`
